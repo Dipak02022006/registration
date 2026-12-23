@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Result</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf2f8;
+            display: flex;
+            justify-content: center;
+            padding: 50px;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+            color: green;
+        }
+
+        p {
+            padding: 10px;
+            background: #f2f3f4;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2874a6;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Registration Successful!</h2>
+
+    <div id="result"></div>
+
+    <button onclick="goBack()">Back to Registration</button>
+</div>
+
+<script>
+let student = JSON.parse(
+    localStorage.getItem("studentData")
+);
+
+if (student) {
+    document.getElementById("result").innerHTML = `
+        <p><b>Student Name:</b> ${escapeHTML(student.name)}</p>
+        <p><b>Roll Number:</b> ${escapeHTML(student.roll)}</p>
+        <p><b>Email:</b> ${escapeHTML(student.email)}</p>
+        <p><b>Mobile:</b> ${escapeHTML(student.mobile)}</p>
+        <p><b>Gender:</b> ${escapeHTML(student.gender)}</p>
+        <p><b>Course:</b> ${escapeHTML(student.course)}</p>
+    `;
+} else {
+    document.getElementById("result").innerHTML =
+        "<p>No student data found!</p>";
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[char];
+    });
+}
+
+function goBack() {
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
